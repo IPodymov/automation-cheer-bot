@@ -1,0 +1,10 @@
+{
+  "client_id": "",
+  "battle_tag": "",
+  "logs_path": "C:\\Program Files (x86)\\Hearthstone\\Logs",
+  "prediction": {
+    "title": "Выиграю эту партию?",
+    "outcomes": {"win": "Да", "loss": "Нет"},
+    "window": 60
+  }
+}
