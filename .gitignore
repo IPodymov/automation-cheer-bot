@@ -6,3 +6,4 @@ data/
 .browser-host/
 .vercel/
 dist/
+.env.local
