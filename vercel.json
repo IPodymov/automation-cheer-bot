@@ -3,5 +3,12 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "python3 scripts/build-site.py",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/hearthstone-cheers-windows.zip",
+      "destination": "/hearthstone-cheers-extension.zip",
+      "permanent": false
+    }
+  ]
 }

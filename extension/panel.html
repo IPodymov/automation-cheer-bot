@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Прогнозы Hearthstone</title>
   <link rel="stylesheet" href="style.css">
-  <script src="panel.js" defer></script>
+  <script src="panel.js" type="module"></script>
 </head>
 <body>
   <main>
@@ -18,7 +18,7 @@
       <form id="settings">
         <fieldset id="fields" disabled>
           <label>Twitch Client ID<input name="clientId" required></label>
-          <label>Путь к папке Logs или Power.log<input name="logsPath" required></label>
+          <div><button id="choose" type="button">Выбрать папку Logs</button> <span id="folder">Папка не выбрана</span></div>
           <label>BattleTag (необязательно)<input name="battleTag" placeholder="Streamer#1234"></label>
           <label>Вопрос<input name="title" maxlength="45" required></label>
           <div class="row">
@@ -32,13 +32,12 @@
     </section>
     <section>
       <h2>Управление</h2>
-      <p id="status" role="status">Подключение к локальному помощнику…</p>
+      <p id="status" role="status">Загрузка настроек…</p>
       <div id="device" hidden>Откройте <a href="https://www.twitch.tv/activate" target="_blank" rel="noopener noreferrer">активацию Twitch</a> и введите код <strong id="code"></strong>.</div>
       <div id="controls">
         <button id="authorize" disabled>Подключить Twitch</button>
         <button id="start" disabled>Запустить</button>
         <button id="stop" disabled>Остановить</button>
-        <button id="retry" hidden>Повторить подключение к помощнику</button>
       </div>
       <p class="hint">При остановке открытый прогноз остаётся в Twitch. Решите его в панели автора или снова запустите бота для восстановления.</p>
     </section>

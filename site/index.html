@@ -12,23 +12,26 @@
     <header>
       <h1>Прогнозы Hearthstone для Twitch</h1>
       <p>Открывайте прогнозы за баллы канала в рейтинговых партиях. Бот определяет исход по журналу Hearthstone.</p>
-      <a class="download" href="hearthstone-cheers-windows.zip" download>Скачать для Windows</a>
+      <a class="download" href="hearthstone-cheers-extension.zip" download>Скачать расширение</a>
     </header>
     <section>
       <h2>Установка</h2>
       <ol>
-        <li>Установите <a href="https://www.python.org/downloads/windows/">Python 3.12</a> с Python Launcher. Распакуйте архив в постоянную папку.</li>
-        <li>Откройте <code>chrome://extensions</code> или <code>edge://extensions</code>. Включите режим разработчика, нажмите «Загрузить распакованное расширение», выберите папку <code>extension</code> и скопируйте ID расширения.</li>
-        <li>В PowerShell из папки архива выполните <code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-browser.ps1 -ExtensionId ВАШ_ID</code>. Для Edge добавьте <code>-Browser Edge</code>.</li>
+        <li>Распакуйте ZIP в постоянную папку.</li>
+        <li>Откройте <code>chrome://extensions</code> или <code>edge://extensions</code>, включите режим разработчика и загрузите папку <code>extension</code> как распакованное расширение.</li>
       </ol>
     </section>
     <section>
       <h2>Настройка перед стримом</h2>
       <ol>
         <li>Включите журнал Hearthstone по инструкции в <a href="guide.txt">руководстве</a>.</li>
-        <li>Создайте приложение типа Public в <a href="https://dev.twitch.tv/console/apps">Twitch Developer Console</a>. Откройте панель расширения, введите Client ID и путь к журналам, затем сохраните настройки.</li>
+        <li>Создайте приложение типа Public в <a href="https://dev.twitch.tv/console/apps">Twitch Developer Console</a>. Откройте панель расширения, введите Client ID и выберите папку <code>Logs</code>. Если браузер блокирует системную папку, выберите журналы игры, установленной вне <code>Program Files</code>.</li>
         <li>Нажмите «Подключить Twitch» и подтвердите код в аккаунте стримера. Нажмите «Запустить» до поиска матча и оставьте вкладку панели открытой.</li>
       </ol>
+    </section>
+    <section>
+      <h2>Обновление</h2>
+      <p>Распакуйте новый архив поверх установленной папки <code>extension</code> и нажмите «Обновить» на странице расширений браузера. Настройки сохранятся.</p>
     </section>
   </main>
 </body>
