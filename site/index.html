@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогнозы Hearthstone для Twitch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Прогнозы Hearthstone для Twitch</h1>
+      <p>Открывайте прогнозы за баллы канала в рейтинговых партиях. Бот определяет исход по журналу Hearthstone.</p>
+      <a class="download" href="hearthstone-cheers-windows.zip" download>Скачать для Windows</a>
+    </header>
+    <section>
+      <h2>Установка</h2>
+      <ol>
+        <li>Установите <a href="https://www.python.org/downloads/windows/">Python 3.12</a> с Python Launcher. Распакуйте архив в постоянную папку.</li>
+        <li>Откройте <code>chrome://extensions</code> или <code>edge://extensions</code>. Включите режим разработчика, нажмите «Загрузить распакованное расширение», выберите папку <code>extension</code> и скопируйте ID расширения.</li>
+        <li>В PowerShell из папки архива выполните <code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-browser.ps1 -ExtensionId ВАШ_ID</code>. Для Edge добавьте <code>-Browser Edge</code>.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Настройка перед стримом</h2>
+      <ol>
+        <li>Включите журнал Hearthstone по инструкции в <a href="guide.txt">руководстве</a>.</li>
+        <li>Создайте приложение типа Public в <a href="https://dev.twitch.tv/console/apps">Twitch Developer Console</a>. Откройте панель расширения, введите Client ID и путь к журналам, затем сохраните настройки.</li>
+        <li>Нажмите «Подключить Twitch» и подтвердите код в аккаунте стримера. Нажмите «Запустить» до поиска матча и оставьте вкладку панели открытой.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

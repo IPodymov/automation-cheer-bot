@@ -1,0 +1,7 @@
+.venv/
+.idea/
+.browser-host/
+.vercel/
+__pycache__/
+data/
+dist/

@@ -144,7 +144,7 @@ def newest(files):
                or files[path].st_mtime, default=None)
 
 
-def run(root, predictions, battle_tag=""):
+def run(root, predictions, battle_tag="", stop=None):
     initial = log_files(root)
     history = {source_id(path, stat): stat.st_size for path, stat in initial.items()}
     active = None
@@ -157,7 +157,7 @@ def run(root, predictions, battle_tag=""):
         existing_size = history.get(pending["source"], 0)
         recovery = Tail(path, pending["source"], pending["offset"], existing_size, battle_tag)
     LOG.info("Слежу за Power.log в %s", root)
-    while True:
+    while stop is None or not stop.is_set():
         files = log_files(root)
         path = newest(files)
         if path is not None:
@@ -246,7 +246,10 @@ def run(root, predictions, battle_tag=""):
                 predictions.next_request = now + 5
         if recovery and not predictions.pending:
             recovery = None
-        time.sleep(0.5)
+        if stop is None:
+            time.sleep(0.5)
+        else:
+            stop.wait(0.5)
 
 
 def replay(path, settings, battle_tag=""):

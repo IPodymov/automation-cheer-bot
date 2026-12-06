@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Прогнозы Hearthstone",
+  "description": "Управление локальным ботом прогнозов Twitch для рейтинговых партий Hearthstone.",
+  "version": "1.0.0",
+  "permissions": ["nativeMessaging"],
+  "action": {"default_title": "Открыть панель прогнозов"},
+  "background": {"service_worker": "background.js"},
+  "options_ui": {"page": "panel.html", "open_in_tab": true}
+}

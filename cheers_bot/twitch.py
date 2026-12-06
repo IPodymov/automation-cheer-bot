@@ -46,15 +46,24 @@ class Twitch:
         self.login = None
         self.validated_at = None
 
-    def authorize(self):
+    def authorize(self, on_code=None, stop=None):
         params = {"client_id": self.client_id, "scopes": SCOPE}
         device = request("POST", OAUTH + "/device", data=params)
-        print(f"Откройте {device['verification_uri']} и введите код {device['user_code']}.")
-        webbrowser.open(device["verification_uri"])
+        if on_code is None:
+            print(f"Откройте {device['verification_uri']} и введите код {device['user_code']}.")
+            webbrowser.open(device["verification_uri"])
+        else:
+            on_code(device["user_code"])
         deadline = time.monotonic() + device["expires_in"]
         interval = device["interval"]
         while time.monotonic() < deadline:
-            time.sleep(interval)
+            delay = min(interval, max(0, deadline - time.monotonic()))
+            if stop is None:
+                time.sleep(delay)
+            elif stop.wait(delay):
+                return
+            if time.monotonic() >= deadline:
+                break
             try:
                 self.token = request("POST", OAUTH + "/token", data={
                     **params,
