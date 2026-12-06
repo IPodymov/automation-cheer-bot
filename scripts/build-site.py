@@ -10,6 +10,7 @@ OUT = ROOT / "dist"
 def main():
     OUT.mkdir(exist_ok=True)
     copyfile(ROOT / "site/index.html", OUT / "index.html")
+    copyfile(ROOT / "site/favicon.png", OUT / "favicon.png")
     copyfile(ROOT / "extension/style.css", OUT / "style.css")
     copyfile(ROOT / "README.md", OUT / "guide.txt")
     files = [
